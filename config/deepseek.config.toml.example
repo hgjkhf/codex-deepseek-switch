@@ -1,0 +1,19 @@
+# 复制为 ~/.codex/deepseek.config.toml，然后用 `codex -p deepseek` 启动
+#
+# 前置条件：~/.codex/config.toml 里需要有这段 provider 定义
+#
+#   [model_providers.deepseek]
+#   name = "deepseek"
+#   base_url = "https://api.deepseek.com/"
+#   wire_api = "responses"
+#   experimental_bearer_token = "sk-填你的 DeepSeek API Key"
+#
+# 注意 wire_api 必须是 "responses"。DeepSeek 已原生支持 Responses API，
+# 不需要本地协议转换代理。
+#
+# 推理档位只支持 low / high / max，不要写 ultra。
+
+model = "deepseek-flash"
+model_provider = "deepseek"
+model_catalog_json = "~/.codex/models.json"
+model_reasoning_effort = "max"
